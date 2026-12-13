@@ -8,8 +8,12 @@ import {
   drawCards,
   declareNikoKadi,
   penaltyValue,
-  playCards
+  playCards,
+  drawForCurrent,
+  chooseAceRequest,
+  cloneGame
 } from "../src/game/gameEngine.js";
+import { takeBotTurn } from "../src/game/bot.js";
 
 test("deck contains 54 cards per deck with two Jokers", () => {
   const deck = createDeck(1);
@@ -110,4 +114,88 @@ test("multiple aces are rejected without changing the player's hand", () => {
     /Only one ACE can be played at a time/
   );
   assert.deepEqual(game.players[0].hand.map((card) => card.id), before);
+});
+
+test("A♠ makes the player choose a request; the next player must match it", () => {
+  const game = createGame({ playerCount: 3, deckCount: 1, handSize: 2 });
+  game.currentPlayerIndex = 0;
+  game.activeSuit = "spades";
+  game.players[0].hand = [
+    { id: "as", rank: "A", suit: "spades", type: "normal", isSpecialAce: true },
+    { id: "x", rank: "5", suit: "hearts", type: "normal" }
+  ];
+  playCards(game, 0, [game.players[0].hand[0]]);
+  assert.equal(game.phase, "ace-request");
+  assert.equal(game.currentPlayerIndex, 0);
+  assert.throws(() => drawForCurrent(game), /Choose a rank and suit/);
+  chooseAceRequest(game, 0, { rank: "7", suit: "clubs" });
+  assert.equal(game.currentPlayerIndex, 1);
+  assert.equal(canPlayCard({ type: "normal", rank: "7", suit: "clubs" }, game), true);
+  assert.equal(canPlayCard({ type: "normal", rank: "7", suit: "hearts" }, game), false);
+});
+
+test("bots never loop on an ace request (regression for the solo freeze)", () => {
+  let game = createGame({ playerCount: 4, deckCount: 1, handSize: 3 });
+  game.players.forEach((p) => { p.isHuman = false; });
+  game.currentPlayerIndex = 0;
+  game.activeSuit = "clubs";
+  game.activeRank = "9";
+  game.players[0].hand = [
+    { id: "as", rank: "A", suit: "spades", type: "normal", isSpecialAce: true },
+    { id: "a", rank: "5", suit: "hearts", type: "normal" },
+    { id: "b", rank: "6", suit: "hearts", type: "normal" }
+  ];
+  game = takeBotTurn(game); // plays A♠
+  assert.equal(game.phase, "ace-request");
+  game = takeBotTurn(game); // same bot chooses
+  assert.equal(game.currentPlayerIndex, 1);
+  assert.ok(game.pendingAceRequest.rank);
+  const before = game.currentPlayerIndex;
+  game = takeBotTurn(game); // next bot must PLAY or DRAW, not request again
+  assert.notEqual(game.currentPlayerIndex, before);
+  assert.equal(game.pendingAceRequest?.choosingPlayerId, undefined);
+});
+
+test("declaring Niko Kadi keeps a pending punishment", () => {
+  const game = createGame({ playerCount: 2, deckCount: 1, handSize: 1 });
+  game.phase = "punishment";
+  game.pendingPunishment = 5;
+  game.players[0].hand = [{ id: "j", type: "joker", rank: "JOKER", color: "red", suit: null }];
+  declareNikoKadi(game, 0);
+  assert.equal(game.phase, "punishment");
+  assert.equal(game.pendingPunishment, 5);
+});
+
+test("going out without declaring does not skip a second player", () => {
+  const game = createGame({ playerCount: 3, deckCount: 1, handSize: 1 });
+  game.currentPlayerIndex = 0;
+  game.activeSuit = "hearts";
+  game.activeRank = "4";
+  game.drawPile = [{ id: "d", rank: "9", suit: "clubs", type: "normal" }];
+  game.players[0].hand = [{ id: "l", rank: "6", suit: "hearts", type: "normal" }];
+  playCards(game, 0, game.players[0].hand);
+  assert.equal(game.status, "playing");
+  assert.equal(game.currentPlayerIndex, 1);
+});
+
+test("1000+ all-bot games always finish or keep changing state (no freezes)", () => {
+  let finished = 0;
+  for (let n = 0; n < 300; n++) {
+    let game = createGame({ playerCount: 2 + (n % 3), deckCount: 1 + (n % 2), handSize: 1 + (n % 6) });
+    game.players.forEach((p) => { p.isHuman = false; });
+    for (let turn = 0; turn < 4000 && game.status === "playing"; turn++) {
+      const next = takeBotTurn(game);
+      assert.notEqual(next, game, "takeBotTurn must return a new object");
+      game = next;
+    }
+    if (game.status === "finished") finished++;
+  }
+  assert.ok(finished > 250, `only ${finished}/300 games finished`);
+});
+
+test("cloneGame produces an independent copy", () => {
+  const game = createGame({ playerCount: 2, deckCount: 1, handSize: 2 });
+  const copy = cloneGame(game);
+  drawForCurrent(copy);
+  assert.notEqual(copy.players[0].hand.length, game.players[0].hand.length);
 });

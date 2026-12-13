@@ -1,35 +1,57 @@
-
 /* =========================================
    NIKO KADI - MAIN STYLESHEET
+   One-screen layout: the game never scrolls the page.
    ========================================= */
 
-/* GENERAL */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
 
 #root {
-  min-height: 100vh;
+  min-height: 0;
 }
 
 * {
   box-sizing: border-box;
 }
 
+button {
+  font: inherit;
+}
+
+/* ---------- SETUP SCREEN ---------- */
+
 .setup-page {
-  min-height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 16px;
   background: radial-gradient(circle at top, #263b55, #101827 65%);
 }
 
 .setup-card {
   width: 100%;
   max-width: 460px;
-  padding: 38px;
+  margin: auto;
+  padding: 26px 30px;
   background: #172438;
   border: 1px solid #34465d;
   border-radius: 22px;
   box-shadow: 0 25px 70px #0006;
+}
+
+.setup-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
 }
 
 .brand-logo,
@@ -39,64 +61,47 @@
   background: #d4af37;
   color: #111827;
   font-weight: 900;
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  width: 65px;
-  height: 65px;
-  border-radius: 18px;
-  font-size: 25px;
-  margin: auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  font-size: 22px;
 }
 
 .setup-card h1 {
-  text-align: center;
-  font-size: 36px;
+  font-size: 28px;
   letter-spacing: 5px;
-  margin: 15px 0 5px;
+  margin: 0;
 }
 
 .tagline {
-  text-align: center;
+  margin: 2px 0 0;
   color: #94a3b8;
-}
-
-.suits {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  font-size: 32px;
-  margin: 20px 0 35px;
-}
-
-.red {
-  color: #ef4444;
-}
-
-.setup-card h2 {
-  margin-bottom: 25px;
+  font-size: 13px;
 }
 
 .setup-card label {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   color: #cbd5e1;
-  margin-bottom: 17px;
+  margin-bottom: 12px;
 }
-
-/* INPUTS */
 
 .setup-card select,
 .setup-card input {
   width: 100%;
   display: block;
-  padding: 13px;
-  margin-top: 8px;
+  padding: 10px 12px;
+  margin-top: 6px;
   background: #101827;
   border: 1px solid #42546c;
   border-radius: 9px;
   color: #f8fafc;
   outline: none;
+  font: inherit;
 }
 
 .setup-card input:focus,
@@ -104,73 +109,21 @@
   border-color: #d4af37;
 }
 
-/* DECK SUMMARY */
-
-.deck-summary {
+.setup-row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  padding: 17px;
-  margin: 22px 0;
-  background: #101827;
-  border-radius: 12px;
-  font-size: 13px;
-  color: #94a3b8;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
-
-.deck-summary strong {
-  color: #f8fafc;
-}
-
-/* BUTTONS */
-
-.primary-btn {
-  width: 100%;
-  padding: 15px;
-  background: #d4af37;
-  border: none;
-  border-radius: 10px;
-  color: #111827;
-  font-weight: 900;
-  letter-spacing: 1px;
-  transition: 0.2s;
-}
-
-.primary-btn:hover {
-  background: #f0ce62;
-  transform: translateY(-2px);
-}
-
-.primary-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.secondary-btn {
-  padding: 10px 17px;
-  background: #25364c;
-  color: white;
-  border: 1px solid #475569;
-  border-radius: 9px;
-}
-
-.message {
-  color: #fbbf24;
-  font-size: 13px;
-}
-
-/* GAME MODE SELECTOR */
 
 .mode-selector {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 12px 0 22px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 16px;
 }
 
 .mode-option {
-  padding: 16px 10px;
+  padding: 12px 6px;
   background: #101827;
   border: 1px solid #42546c;
   border-radius: 12px;
@@ -178,21 +131,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   transition: 0.2s;
 }
 
 .mode-option > span {
-  font-size: 27px;
+  font-size: 24px;
 }
 
 .mode-option strong {
-  font-size: 13px;
-}
-
-.mode-option small {
-  color: #94a3b8;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .mode-option:hover {
@@ -204,137 +152,258 @@
   border: 2px solid #d4af37;
 }
 
-/* PLAYER NAMES */
-
 .player-name-list {
-  padding: 15px;
-  margin: 15px 0;
+  padding: 12px;
+  margin-bottom: 12px;
   background: #101827;
   border-radius: 12px;
-  max-height: 300px;
+  max-height: 150px;
   overflow-y: auto;
 }
 
-.player-name-list h3 {
-  font-size: 14px;
-  margin: 0 0 15px;
-  color: #d4af37;
-}
-
 .player-name-list label {
-  margin-bottom: 15px;
+  margin-bottom: 8px;
 }
 
-.computer-summary {
+.primary-btn {
+  width: 100%;
+  padding: 13px;
+  background: #d4af37;
+  border: none;
+  border-radius: 10px;
+  color: #111827;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #f0ce62;
+}
+
+.primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  padding: 9px 14px;
+  background: #25364c;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.message {
+  color: #fbbf24;
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.online-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.join-row {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 12px;
-  background: #101827;
-  padding: 16px;
-  border-radius: 10px;
-  margin: 15px 0;
-  font-size: 13px;
-  color: #94a3b8;
+  gap: 8px;
 }
 
-.computer-summary strong {
+.join-row input {
+  margin-top: 0 !important;
+  text-transform: uppercase;
+}
+
+.lobby-box {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  text-align: center;
+  background: #101827;
+  border: 1px dashed #d4af37;
+  border-radius: 12px;
+}
+
+.lobby-box span {
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 2px;
+}
+
+.lobby-box strong {
+  font-size: 26px;
+  letter-spacing: 6px;
   color: #d4af37;
 }
 
-/* GAME SCREEN */
-
-.game-page {
-  min-height: 100vh;
-  padding: 20px;
-  max-width: 1450px;
-  margin: auto;
+.lobby-box small {
+  color: #cbd5e1;
 }
 
-.game-header {
+/* ---------- GAME SCREEN ---------- */
+
+.game-page {
+  --card-w: clamp(48px, 9.6vh, 92px);
+  --card-h: calc(var(--card-w) * 1.42);
+  --pile-w: calc(var(--card-w) * 1.3);
+  --card-min: 30px;
+
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 12px 10px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* top bar */
+
+.topbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #334155;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
 }
 
 .header-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
 }
 
 .small-logo {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
 }
 
 .header-brand h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: 16px;
   letter-spacing: 2px;
+  line-height: 1.1;
 }
 
 .header-brand small {
   color: #94a3b8;
+  font-size: 11px;
 }
 
-/* GAME INFORMATION */
-
-.game-info {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.game-info div {
-  background: #1e293b;
-  padding: 15px;
-  border-radius: 10px;
+.chips {
   display: flex;
-  justify-content: space-between;
   gap: 8px;
-  font-size: 13px;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
 }
 
-.game-info span {
+.chip {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #1e293b;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.chip span {
   color: #94a3b8;
 }
 
-/* GAME TABLE */
+.chip strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 14ch;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* body: play column (+ chat sidebar) */
+
+.game-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+.with-chat .game-body {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.play-column {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* table */
 
 .table-area {
-  min-height: 400px;
-  padding: 30px;
-  background: radial-gradient(ellipse, #176b4a, #06452f 70%);
-  border: 10px solid #263548;
-  border-radius: 45px;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 10px 14px;
+  background: radial-gradient(ellipse at center, #176b4a, #06452f 72%);
+  border: 6px solid #263548;
+  border-radius: 32px;
   box-shadow: inset 0 0 40px #0005;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  overflow: hidden;
 }
 
 .players-area {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 8px;
 }
 
 .player-box {
-  min-width: 120px;
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  min-width: 0;
+  max-width: 190px;
   background: #102b26;
   border: 1px solid #4b7568;
   border-radius: 12px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
+}
+
+.player-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.player-meta strong {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-meta span {
+  font-size: 11px;
+  color: #cbd5e1;
 }
 
 .active-player {
@@ -343,38 +412,37 @@
 }
 
 .avatar {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: #d4af37;
   color: #111827;
   font-weight: 900;
+  font-size: 13px;
 }
 
-.player-box span,
-.player-box small {
-  color: #cbd5e1;
-  font-size: 11px;
+.niko-badge {
+  color: #facc15;
+  font-weight: 900;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-.opponent-cards {
-  display: flex;
-  justify-content: center;
-}
-
-/* CARD BACK */
+/* card backs */
 
 .card-back {
-  width: 43px;
-  height: 62px;
+  width: var(--card-w);
+  height: var(--card-h);
   background: #152c59;
   border: 2px solid #d4af37;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 4px;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 .card-back-inner {
@@ -383,112 +451,113 @@
   display: grid;
   place-items: center;
   border: 1px solid #d4af37;
-  border-radius: 3px;
+  border-radius: 4px;
   color: #d4af37;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
 }
 
-/* CENTRAL PILES */
+.card-stack {
+  box-shadow: 3px 3px 0 #0a1a3d, 6px 6px 0 #d4af3777;
+}
+
+/* centre piles */
 
 .centre-table {
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 60px;
-  padding: 30px 0;
+  gap: clamp(30px, 8vw, 90px);
 }
 
-.draw-area,
-.discard-area {
+.pile {
+  --card-w: var(--pile-w);
+  --card-h: calc(var(--pile-w) * 1.42);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 
 .pile-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
   color: #d1fae5;
 }
 
-.draw-button {
-  position: relative;
-  border: none;
-  background: transparent;
-  padding: 0;
-}
-
-.draw-button .card-back {
-  width: 75px;
-  height: 110px;
-}
-
-.draw-button span {
-  position: absolute;
-  bottom: -9px;
-  right: -9px;
-  padding: 5px 9px;
-  background: #d4af37;
-  color: #111827;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.discard-area small {
+.pile small {
   font-size: 11px;
   color: #d1fae5;
 }
 
-/* PLAYING CARDS */
+.table-status {
+  padding: 2px 10px;
+  background: #0006;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.message-area {
+  text-align: center;
+  padding: 2px 8px;
+}
+
+.message-area p {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.message-area strong {
+  color: #facc15;
+}
+
+/* playing cards */
 
 .playing-card {
-  width: 78px;
-  height: 112px;
+  width: var(--card-w);
+  height: var(--card-h);
   background: white;
   border: 2px solid #d1d5db;
-  border-radius: 9px;
+  border-radius: 8px;
   position: relative;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 5px 12px #0005;
+  padding: 0;
+  display: block;
+  box-shadow: 0 4px 10px #0005;
   flex-shrink: 0;
-  transition: transform 0.2s;
+  cursor: pointer;
+  transition: transform 0.15s;
 }
 
-.player-hand .playing-card:not(:disabled):hover {
-  transform: translateY(-12px);
+.playing-card:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
-.red-card {
-  color: #dc2626;
-}
-
-.black-card {
-  color: #111827;
-}
+.red-card { color: #dc2626; }
+.black-card { color: #111827; }
 
 .card-corner {
-  font-size: 17px;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  font-size: calc(var(--card-w) * 0.24);
   font-weight: 900;
-  align-self: flex-start;
+  line-height: 1;
 }
 
 .card-center {
-  font-size: 32px;
-  align-self: center;
-}
-
-.card-bottom {
-  font-size: 16px;
-  font-weight: 900;
-  align-self: flex-end;
-  transform: rotate(180deg);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--card-w) * 0.5);
 }
 
 .joker-content {
@@ -497,87 +566,208 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 4px;
+  font-size: calc(var(--card-w) * 0.16);
 }
 
-/* MESSAGE AREA */
-
-.message-area {
-  text-align: center;
-  min-height: 90px;
-  padding: 20px;
-  color: #facc15;
+.dimmed-card {
+  filter: brightness(0.62);
 }
 
-.message-area h3 {
-  margin: 0 0 8px;
-}
+/* hand dock */
 
-.message-area p {
-  color: #cbd5e1;
-  font-size: 13px;
-}
-
-/* PLAYER HAND */
-
-.hand-area {
-  padding: 20px;
+.hand-dock {
+  padding: 8px 14px 10px;
   background: #1e293b;
   border-radius: 16px;
 }
 
 .hand-heading {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-}
-
-.hand-heading h2 {
-  font-size: 17px;
-}
-
-.hand-heading span {
-  color: #94a3b8;
-  font-size: 13px;
-}
-
-.player-hand {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
   gap: 10px;
-  min-height: 125px;
+  margin-bottom: 4px;
+}
+
+.hand-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hand-title h2 {
+  margin: 0;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hand-title span {
+  color: #94a3b8;
+  font-size: 12px;
 }
 
 .game-actions {
-  max-width: 250px;
-  margin: 25px auto 0;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.game-actions .primary-btn {
+  width: auto;
+  padding: 8px 18px;
+  letter-spacing: 0.5px;
+}
+
+.game-actions .secondary-btn {
+  padding: 8px 14px;
+  font-weight: 700;
+}
+
+.declaration-btn {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #ef4444;
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 #ef444477; }
+  to { box-shadow: 0 0 0 7px #ef444400; }
+}
+
+/* the hand fans out: cards overlap when there are too many to fit */
+.player-hand {
+  display: grid;
+  justify-content: center;
+  align-items: end;
+  padding-top: 16px;
+  min-height: calc(var(--card-h) + 16px);
+}
+
+.player-hand .playing-card,
+.player-hand .card-back {
+  justify-self: start;
+}
+
+.player-hand .playing-card:not(:disabled):hover {
+  transform: translateY(-10px);
+  z-index: 10;
 }
 
 .selected-card {
-  transform: translateY(-12px);
+  transform: translateY(-16px);
   outline: 3px solid #d4af37;
-  outline-offset: 3px;
+  outline-offset: 1px;
+  z-index: 10;
 }
+
+/* chat */
+
+.chat-panel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #172438;
+  border: 1px solid #34465d;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #334155;
+}
+
+.chat-heading button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chat-messages {
+  overflow-y: auto;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.chat-messages > div {
+  display: grid;
+  gap: 1px;
+  margin-bottom: 9px;
+}
+
+.chat-messages strong {
+  color: #d4af37;
+  font-size: 12px;
+}
+
+.chat-messages span {
+  overflow-wrap: anywhere;
+}
+
+.chat-empty {
+  color: #64748b;
+  margin: 0;
+}
+
+.chat-panel form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid #334155;
+}
+
+.chat-panel input {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #42546c;
+  border-radius: 8px;
+  background: #101827;
+  color: #fff;
+  font: inherit;
+}
+
+.chat-panel form button {
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #d4af37;
+  color: #111827;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* modals */
 
 .request-modal {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 50;
   display: grid;
   place-items: center;
-  padding: 20px;
-  background: #0009;
+  padding: 16px;
+  background: #000a;
 }
 
 .request-card {
-  width: min(360px, 100%);
-  padding: 24px;
+  width: min(380px, 100%);
+  padding: 22px;
   text-align: center;
   background: #172438;
   border: 1px solid #d4af37;
@@ -585,359 +775,144 @@
   box-shadow: 0 20px 60px #0008;
 }
 
+.request-card h3 {
+  margin: 0 0 14px;
+}
+
+.winner-sub {
+  color: #94a3b8;
+  margin: 0 0 16px;
+}
+
 .request-suits {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 18px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
-.request-suits button {
-  height: 70px;
+.request-ranks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.request-suits button,
+.request-ranks button {
+  height: 48px;
   border: 1px solid #475569;
   border-radius: 10px;
   background: #101827;
   color: #f8fafc;
-  font-size: 36px;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.request-suits button {
+  font-size: 28px;
 }
 
 .request-suits button.red {
   color: #ef4444;
 }
 
-/* COMPUTER TURN */
-
-.computer-wait {
-  color: #d4af37;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-size: 14px;
-  padding: 25px;
+.request-suits button.picked,
+.request-ranks button.picked {
+  border-color: #d4af37;
+  background: #2b3b52;
+  box-shadow: 0 0 0 2px #d4af37 inset;
 }
 
-.computer-wait span {
-  font-size: 25px;
-}
+/* ---------- SMALLER SCREENS ---------- */
 
-/* FOOTER */
-
-.game-footer {
-  text-align: center;
-  color: #64748b;
-  font-size: 10px;
-  letter-spacing: 2px;
-  padding: 30px 0;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 650px) {
-  .setup-card {
-    padding: 25px;
-  }
-
-  .setup-card h1 {
-    font-size: 28px;
-  }
-
-  .game-page {
-    padding: 12px;
-  }
-
-  .game-info {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .table-area {
-    padding: 15px 8px;
-    border-width: 5px;
-    border-radius: 25px;
-    min-height: 420px;
-  }
-
-  .players-area {
-    gap: 8px;
-  }
-
-  .player-box {
-    min-width: 95px;
-    padding: 8px;
-  }
-
-  .centre-table {
-    gap: 35px;
-  }
-
-  .playing-card {
-    width: 61px;
-    height: 90px;
-    padding: 5px;
-  }
-
-  .card-center {
-    font-size: 25px;
-  }
-
-  .draw-button .card-back {
-    width: 61px;
-    height: 90px;
-  }
-
-  .player-hand {
-    gap: 6px;
-  }
-
-  .hand-area {
-    padding: 12px 8px;
-  }
-}
-
-@media (max-width: 480px) {
-  .mode-selector {
-    gap: 8px;
-  }
-
-  /* Full-screen gameplay layout */
-  .game-page {
-    height: 100vh;
-    min-height: 0;
-    overflow: hidden;
-    display: grid;
-    grid-template-rows: 58px 58px minmax(260px, 1fr) 52px 170px;
-    gap: 8px;
-    padding: 10px;
-  }
-
-  .game-header {
-    padding: 0;
-    height: 58px;
-  }
-
-  .game-info {
-    margin: 0;
-  }
-
-  .table-area {
-    min-height: 0;
-    height: 100%;
-    padding: 10px 18px;
-    border-width: 6px;
-    overflow: hidden;
-  }
-
-  .players-area {
-    gap: 8px;
-  }
-
-  .player-box {
-    min-width: 92px;
-    max-width: 130px;
-    padding: 7px;
-    gap: 4px;
-  }
-
-  .avatar {
-    width: 30px;
-    height: 30px;
-  }
-
-  .opponent-cards,
-  .niko-badge {
-    min-height: 0;
-  }
-
-  .niko-badge {
-    color: #facc15;
-    font-weight: 900;
-  }
-
-  .centre-table {
-    padding: 8px 0;
-    gap: 35px;
-  }
-
-  .message-area {
-    min-height: 52px;
-    padding: 8px;
-  }
-
-  .message-area h3 {
-    font-size: 14px;
-  }
-
-  .message-area p {
-    margin: 4px 0 0;
-  }
-
-  .hand-area {
-    min-height: 170px;
-    max-height: 170px;
-    padding: 8px 12px;
-    overflow: hidden;
-  }
-
-  .hand-heading {
-    margin-bottom: 6px;
-  }
-
-  .player-hand {
-    min-height: 95px;
-    max-height: 95px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-  }
-
-  .playing-card {
-    width: 68px;
-    height: 92px;
-  }
-
-  .game-actions {
-    max-width: 650px;
-    margin: 6px auto 0;
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  .game-actions button {
-    width: auto;
-    padding: 8px 12px;
-    font-size: 11px;
-  }
-
-  .selected-card {
-    transform: translateY(-8px);
+/* chat becomes a bottom sheet instead of a sidebar */
+@media (max-width: 899px) {
+  .with-chat .game-body {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .chat-panel {
     position: fixed;
-    right: 16px;
-    bottom: 16px;
-    width: 280px;
-    height: 220px;
-    z-index: 30;
-    display: grid;
-    grid-template-rows: 38px 1fr 42px;
-    background: #172438;
-    border: 1px solid #42546c;
-    border-radius: 12px;
-    box-shadow: 0 14px 40px #0008;
-    overflow: hidden;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    height: min(46dvh, 360px);
+    z-index: 40;
+    box-shadow: 0 14px 40px #000a;
+  }
+}
+
+@media (max-width: 720px) {
+  .game-page {
+    padding: 6px 8px 8px;
+    gap: 6px;
   }
 
-  .chat-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 10px;
-    border-bottom: 1px solid #334155;
+  .hide-sm {
+    display: none;
   }
 
-  .chat-heading button {
-    border: 0;
-    background: transparent;
-    color: #fff;
-    font-size: 20px;
+  .header-brand h1,
+  .header-brand small {
+    display: none;
   }
 
-  .chat-messages {
-    overflow-y: auto;
+  .chips {
+    gap: 4px;
+  }
+
+  .chip {
+    padding: 5px 8px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .chip span {
+    display: none;
+  }
+
+  .table-area {
     padding: 8px;
+    border-width: 4px;
+    border-radius: 22px;
+  }
+
+  .player-box {
+    padding: 5px 7px;
+  }
+
+  .avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+
+  .hand-dock {
+    padding: 6px 8px 8px;
+  }
+
+  .game-actions .primary-btn,
+  .game-actions .secondary-btn,
+  .declaration-btn {
+    padding: 7px 10px;
     font-size: 12px;
   }
 
-  .chat-messages div {
-    display: grid;
-    gap: 2px;
-    margin-bottom: 7px;
+  .setup-card {
+    padding: 20px;
+  }
+}
+
+/* very short windows (landscape phones) */
+@media (max-height: 560px) {
+  .game-page {
+    --card-w: clamp(38px, 9vh, 60px);
   }
 
-  .chat-messages strong {
-    color: #d4af37;
-  }
-
-  .chat-panel form {
-    display: grid;
-    grid-template-columns: 1fr 54px;
-    gap: 5px;
-    padding: 5px;
-    border-top: 1px solid #334155;
-  }
-
-  .chat-panel input {
-    min-width: 0;
-    padding: 7px;
-    border: 1px solid #42546c;
-    border-radius: 7px;
-    background: #101827;
-    color: #fff;
-  }
-
-  .chat-panel form button {
-    border: 0;
-    border-radius: 7px;
-    background: #d4af37;
-    color: #111827;
-    font-weight: 800;
-  }
-
-  .chat-toggle {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 30;
-    border: 1px solid #d4af37;
-    border-radius: 999px;
-    padding: 10px 14px;
-    background: #172438;
-    color: #fff;
-  }
-
-  .online-actions,
-  .join-row {
-    display: grid;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .join-row {
-    grid-template-columns: 1fr auto;
-  }
-
-  .join-row input {
-    padding: 12px;
-    border: 1px solid #42546c;
-    border-radius: 8px;
-    background: #101827;
-    color: #fff;
-    text-transform: uppercase;
-  }
-
-  .declaration-btn {
-    border: 1px solid #d4af37;
-    border-radius: 9px;
-    background: #d4af37;
-    color: #111827;
-    font-weight: 900;
-  }
-
-  .mode-option {
-    padding: 12px 5px;
-  }
-
-  .game-header {
-    gap: 10px;
-  }
-
-  .header-brand h1 {
-    font-size: 16px;
-  }
-
-  .centre-table {
-    gap: 25px;
+  .pile-label,
+  .message-area {
+    display: none;
   }
 }
